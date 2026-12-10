@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kids English – 10 Foods, 6 Drinks & 6 Funny Games</title>
+    <!-- Google Fonts: Fredoka & Nunito for soft, bubbly 3D Cute kid-friendly typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti for Celebration Screen -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        skyPastel: '#E0F4FF',
+                        mintPastel: '#E2FBE8',
+                        peachPastel: '#FFE8D6',
+                        berryPink: '#FF6B8B',
+                        sunnyYellow: '#FFD166',
+                        oceanBlue: '#4EA8DE',
+                        leafGreen: '#52B788',
+                        grapePurple: '#9D4EDD'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom 3D Cute Tactile Styling & Animations */
+        html, body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(180deg, #D8F3FF 0%, #FFF9EC 55%, #E8F8E8 100%);
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100dvh;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 3D Clay / Toy Card Look */
+        .clay-card {
+            background: #FFFFFF;
+            border-radius: 32px;
+            box-shadow: 
+                0 14px 28px rgba(78, 168, 222, 0.16),
+                0 6px 0px #E2E8F0,
+                inset 0 6px 12px rgba(255, 255, 255, 0.9);
+            border: 4px solid #FFFFFF;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .clay-card-interactive:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .clay-card-interactive:active {
+            transform: translateY(4px) scale(0.97);
+            box-shadow: 
+                0 4px 10px rgba(78, 168, 222, 0.15),
+                0 2px 0px #CBD5E1;
+        }
+
+        /* 3D Juicy Squishy Buttons */
+        .btn-3d {
+            position: relative;
+            border-radius: 9999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 7px 0 var(--shadow-color, #cbd5e1), 0 12px 20px rgba(0,0,0,0.12);
+            border: 3px solid rgba(255,255,255,0.75);
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-3px) scale(1.03);
+            filter: brightness(1.04);
+        }
+
+        .btn-3d:active {
+            transform: translateY(5px) scale(0.96);
+            box-shadow: 0 2px 0 var(--shadow-color, #cbd5e1), 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #FF8FA3 0%, #FF4D6D 100%);
+            --shadow-color: #C9184A;
+            color: white;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #64DFDF 0%, #4EA8DE 100%);
+            --shadow-color: #277DA1;
+            color: white;
+        }
+
+        .btn-yellow {
+            background: linear-gradient(180deg, #FFE169 0%, #F9C74F 100%);
+            --shadow-color: #D9822B;
+            color: #4A2C00;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #80ED99 0%, #38B000 100%);
+            --shadow-color: #2B9348;
+            color: white;
+        }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #C77DFF 0%, #9D4EDD 100%);
+            --shadow-color: #5A189A;
+            color: white;
+        }
+
+        .btn-white {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+            --shadow-color: #94A3B8;
+            color: #334155;
+        }
+
+        /* Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        @keyframes jellyBounce {
+            0%, 100% { transform: scale(1, 1); }
+            25% { transform: scale(1.12, 0.88); }
+            50% { transform: scale(0.92, 1.08); }
+            75% { transform: scale(1.04, 0.96); }
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 139, 0.7); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 18px rgba(255, 107, 139, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 107, 139, 0); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-6deg); }
+            75% { transform: rotate(6deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.6s ease-in-out infinite;
+        }
+
+        .animate-jelly {
+            animation: jellyBounce 0.65s ease;
+        }
+
+        .animate-pulse-ring {
+            animation: pulseRing 2s infinite;
+        }
+
+        .animate-wiggle {
+            animation: wiggle 0.45s ease-in-out;
+        }
+
+        /* Decorative Cloud Background Elements */
+        .cloud {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(1px);
+        }
+
+        /* 3D Cute SVG Drop Shadow */
+        .cute-3d-svg {
+            filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.14));
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .cute-3d-svg:active {
+            transform: scale(0.92);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 0px;
+            height: 0px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 relative flex flex-col justify-between">
+
+    <!-- Soft Decorative Clouds -->
+    <div class="cloud w-44 h-16 top-8 left-6 opacity-80"></div>
+    <div class="cloud w-60 h-20 top-14 right-10 opacity-70"></div>
+    <div class="cloud w-52 h-16 bottom-12 left-12 opacity-60"></div>
+
+    <!-- TOP NAVIGATION BAR (Compact & Always accessible) -->
+    <header class="shrink-0 z-40 px-3 pt-2 pb-1 md:px-6">
+        <div class="max-w-6xl mx-auto bg-white/90 backdrop-blur-md rounded-full px-3.5 py-1.5 sm:py-2 shadow-lg border-4 border-white flex items-center justify-between gap-2">
+            <!-- Home Button -->
+            <button onclick="navigateTo('home')" class="btn-3d btn-yellow px-3.5 py-1.5 md:px-5 md:py-2 text-sm md:text-lg flex items-center gap-1.5" aria-label="Home">
+                <span class="text-xl">🏠</span>
+                <span>HOME</span>
+            </button>
+
+            <!-- Center Title Badge -->
+            <div class="hidden sm:flex items-center gap-2 bg-sky-100/80 px-4 py-1 rounded-full border-2 border-sky-200">
+                <span class="text-xl">🧸</span>
+                <span class="font-bold text-sky-700 text-base md:text-lg tracking-wide">KIDS ENGLISH</span>
+            </div>
+
+            <!-- Sound & Music Controls -->
+            <div class="flex items-center gap-2">
+                <button id="musicToggleBtn" onclick="toggleBackgroundMusic()" class="btn-3d btn-white px-3 py-1.5 md:px-4 md:py-2 text-sm md:text-base flex items-center gap-1.5" title="Toggle Background Music">
+                    <span id="musicIcon" class="text-lg">🎵</span>
+                    <span id="musicLabel" class="hidden md:inline">MUSIC OFF</span>
+                </button>
+                <button onclick="navigateTo('games')" class="btn-3d btn-purple px-3.5 py-1.5 md:px-5 md:py-2 text-sm md:text-lg flex items-center gap-1.5">
+                    <span class="text-lg">🎮</span>
+                    <span class="hidden sm:inline">GAMES</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER (Fits strictly inside remaining viewport height, zero vertical scroll) -->
+    <main id="appContainer" class="relative z-10 flex-1 min-h-0 w-full max-w-6xl mx-auto px-3 sm:px-4 pb-3 pt-1 flex flex-col justify-center overflow-hidden">
+        <!-- Views are dynamically rendered cleanly by JS -->
+    </main>
+
+    <!-- FLOATING FEEDBACK BANNER (Non-blocking, zero-pressure encouragement) -->
+    <div id="feedbackToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform scale-90">
+        <div id="feedbackBubble" class="px-8 py-4 rounded-full shadow-2xl border-4 border-white text-white font-bold text-2xl md:text-3xl flex items-center gap-3 bg-emerald-500">
+            <span id="feedbackEmoji" class="text-4xl">🌟</span>
+            <span id="feedbackText">Great job!</span>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================================
+           1. PREMIUM 3D CUTE ILLUSTRATION LIBRARY (SVG VECTOR ART WITH 3D SHADING)
+           Matches the exact Kawaii 3D cute expressions & characters from the prompt's
+           reference images (smiling burger, joyful pizza slice, sandwich, sunny egg,
+           smiling fries, banana, apple, strawberry, orange, ice cream cone, milk,
+           kawaii orange juice, apple juice box, cute water glass, strawberry smoothie,
+           chocolate milk, plus Chef Mouse & Puppy Mascots!).
+        ============================================================================ */
+        const CUTE_ART = {
+            // Mascot Duo Banner (Chef Mouse & Puppy with Picnic Foods from Image 1)
+            mascotsHero: () => `
+                <svg viewBox="0 0 420 210" class="w-full max-w-md mx-auto cute-3d-svg">
+                    <defs>
+                        <radialGradient id="skyGlow" cx="50%" cy="40%" r="60%">
+                            <stop offset="0%" stop-color="#FFF3B0"/>
+                            <stop offset="100%" stop-color="#BDE0FE"/>
+                        </radialGradient>
+                        <linearGradient id="tableCloth" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FF758F"/>
+                            <stop offset="100%" stop-color="#FF4D6D"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Sunny Picnic Backdrop -->
+                    <rect x="20" y="15" width="380" height="175" rx="36" fill="url(#skyGlow)" stroke="#FFFFFF" stroke-width="6"/>
+                    <circle cx="80" cy="58" r="24" fill="#FFD166" opacity="0.85"/>
+                    <!-- Cute Little Chef Mouse (Left) -->
+                    <g transform="translate(95, 92)">
+                        <!-- Ears -->
+                        <circle cx="-32" cy="-22" r="22" fill="#94A3B8"/>
+                        <circle cx="-32" cy="-22" r="13" fill="#FDA4AF"/>
+                        <circle cx="32" cy="-22" r="22" fill="#94A3B8"/>
+                        <circle cx="32" cy="-22" r="13" fill="#FDA4AF"/>
+                        <!-- Head -->
+                        <ellipse cx="0" cy="0" rx="34" ry="30" fill="#CBD5E1"/>
+                        <!-- Chef Hat -->
+                        <path d="M-22,-26 C-30,-48 -10,-56 0,-46 C10,-56 30,-48 22,-26 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                        <rect x="-20" y="-28" width="40" height="10" rx="5" fill="#F8FAFC"/>
+                        <!-- Eyes & Smile -->
+                        <circle cx="-12" cy="-3" r="5" fill="#1E293B"/>
+                        <circle cx="-10" cy="-5" r="2" fill="#FFFFFF"/>
+                        <circle cx="12" cy="-3" r="5" fill="#1E293B"/>
+                        <circle cx="14" cy="-5" r="2" fill="#FFFFFF"/>
+                        <ellipse cx="0" cy="6" rx="5" ry="3.5" fill="#FB7185"/>
+                        <path d="M-10,13 Q0,23 10,13" fill="#F43F5E" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                    <!-- Cute Little Puppy (Right) -->
+                    <g transform="translate(325, 96)">
+                        <!-- Floppy Ears -->
+                        <ellipse cx="-32" cy="4" rx="13" ry="24" transform="rotate(15 -32 4)" fill="#92400E"/>
+                        <ellipse cx="32" cy="4" rx="13" ry="24" transform="rotate(-15 32 4)" fill="#92400E"/>
+                        <!-- Head -->
+                        <ellipse cx="0" cy="0" rx="33" ry="29" fill="#FBBF24"/>
+                        <!-- Explorer Hat -->
+                        <ellipse cx="0" cy="-22" rx="36" ry="8" fill="#B45309"/>
+                        <path d="M-20,-22 C-20,-42 20,-42 20,-22 Z" fill="#D97706"/>
+                        <!-- Eyes & Smile -->
+                        <circle cx="-11" cy="-2" r="5" fill="#1E293B"/>
+                        <circle cx="-9" cy="-4" r="2" fill="#FFFFFF"/>
+                        <circle cx="11" cy="-2" r="5" fill="#1E293B"/>
+                        <circle cx="13" cy="-4" r="2" fill="#FFFFFF"/>
+                        <ellipse cx="0" cy="6" rx="6" ry="4" fill="#451A03"/>
+                        <path d="M-9,13 Q0,23 9,13" fill="#F43F5E" stroke="#451A03" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                    <!-- Picnic Table -->
+                    <path d="M26,145 Q210,132 394,145 L394,175 Q394,186 380,186 L40,186 Q26,186 26,175 Z" fill="url(#tableCloth)"/>
+                    <!-- Mini Foods on Table -->
+                    <ellipse cx="135" cy="150" rx="34" ry="14" fill="#F59E0B" stroke="#D97706" stroke-width="3"/>
+                    <circle cx="125" cy="148" r="4" fill="#EF4444"/>
+                    <circle cx="142" cy="151" r="4" fill="#EF4444"/>
+                    <circle cx="210" cy="144" r="22" fill="#FBBF24"/>
+                    <rect x="186" y="142" width="48" height="8" rx="4" fill="#22C55E"/>
+                    <rect x="188" y="149" width="44" height="8" rx="4" fill="#78350F"/>
+                    <path d="M268,125 L292,125 L287,158 L273,158 Z" fill="#F472B6"/>
+                    <circle cx="280" cy="122" r="12" fill="#FFFFFF"/>
+                </svg>
+            `,
+
+            // 1. HAMBURGER (Kawaii smiling cheeseburger)
+            hamburger: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <defs>
+                        <radialGradient id="bunTop" cx="40%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FFD166"/>
+                            <stop offset="65%" stop-color="#F4A261"/>
+                            <stop offset="100%" stop-color="#D97706"/>
+                        </radialGradient>
+                        <linearGradient id="pattyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#7F4F24"/>
+                            <stop offset="100%" stop-color="#432818"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Soft Ground Shadow -->
+                    <ellipse cx="110" cy="192" rx="74" ry="14" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Bottom Bun -->
+                    <path d="M42,155 C42,178 178,178 178,155 L178,146 L42,146 Z" fill="#E09F3E"/>
+                    <!-- Beef Patty -->
+                    <rect x="34" y="128" width="152" height="24" rx="12" fill="url(#pattyGrad)"/>
+                    <!-- Melted Cheese -->
+                    <path d="M38,124 L182,124 L165,142 L135,127 L110,145 L82,127 L55,140 Z" fill="#FFD60A"/>
+                    <!-- Tomato Slice -->
+                    <rect x="40" y="114" width="140" height="12" rx="6" fill="#EF233C"/>
+                    <!-- Frilly Lettuce -->
+                    <path d="M32,110 Q48,122 64,110 Q80,122 96,110 Q112,122 128,110 Q144,122 160,110 Q176,122 188,110 Q185,98 110,98 Q35,98 32,110 Z" fill="#52B788"/>
+                    <!-- Top Dome Bun -->
+                    <path d="M38,104 C38,42 182,42 182,104 Z" fill="url(#bunTop)"/>
+                    <!-- Sesame Seeds -->
+                    <ellipse cx="78" cy="62" rx="5" ry="3" transform="rotate(-20 78 62)" fill="#FFF8E7"/>
+                    <ellipse cx="110" cy="54" rx="5" ry="3" fill="#FFF8E7"/>
+                    <ellipse cx="142" cy="63" rx="5" ry="3" transform="rotate(20 142 63)" fill="#FFF8E7"/>
+                    <ellipse cx="94" cy="70" rx="4.5" ry="2.5" transform="rotate(-10 94 70)" fill="#FFF8E7"/>
+                    <ellipse cx="128" cy="70" rx="4.5" ry="2.5" transform="rotate(15 128 70)" fill="#FFF8E7"/>
+                    <!-- Kawaii Face on Top Bun -->
+                    <circle cx="86" cy="87" r="7.5" fill="#1E293B"/>
+                    <circle cx="88.5" cy="84.5" r="2.8" fill="#FFFFFF"/>
+                    <circle cx="134" cy="87" r="7.5" fill="#1E293B"/>
+                    <circle cx="136.5" cy="84.5" r="2.8" fill="#FFFFFF"/>
+                    <ellipse cx="72" cy="94" rx="7" ry="4" fill="#FF758F" opacity="0.75"/>
+                    <ellipse cx="148" cy="94" rx="7" ry="4" fill="#FF758F" opacity="0.75"/>
+                    <path d="M102,90 Q110,99 118,90" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // 2. PIZZA (Happy 3D Pizza Slice Character)
+            pizza: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <defs>
+                        <linearGradient id="cheeseGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFE169"/>
+                            <stop offset="100%" stop-color="#F59E0B"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="110" cy="196" rx="56" ry="12" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Cute Little Arms & Legs -->
+                    <path d="M56,120 Q34,112 28,100" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M164,120 Q186,112 192,100" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M92,175 L92,190 L80,192" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M128,175 L128,190 L140,192" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Pizza Slice Body -->
+                    <path d="M46,56 Q110,24 174,56 L124,174 Q110,192 96,174 Z" fill="url(#cheeseGrad)" stroke="#F97316" stroke-width="5"/>
+                    <!-- Puffy Golden Crust -->
+                    <path d="M40,56 Q110,18 180,56 Q184,72 168,74 Q110,44 52,74 Q36,72 40,56 Z" fill="#E09F3E"/>
+                    <!-- Pepperoni Slices -->
+                    <circle cx="72" cy="84" r="12" fill="#E63946"/>
+                    <circle cx="148" cy="84" r="12" fill="#E63946"/>
+                    <circle cx="78" cy="138" r="11" fill="#E63946"/>
+                    <circle cx="142" cy="138" r="11" fill="#E63946"/>
+                    <circle cx="110" cy="162" r="9" fill="#E63946"/>
+                    <!-- Basil Leaves -->
+                    <ellipse cx="110" cy="70" rx="8" ry="4" fill="#40916C"/>
+                    <!-- Big Joyful Face -->
+                    <circle cx="92" cy="105" r="9" fill="#1E293B"/>
+                    <circle cx="95" cy="102" r="3.2" fill="#FFFFFF"/>
+                    <circle cx="128" cy="105" r="9" fill="#1E293B"/>
+                    <circle cx="131" cy="102" r="3.2" fill="#FFFFFF"/>
+                    <ellipse cx="76" cy="116" rx="7" ry="4.5" fill="#FF758F"/>
+                    <ellipse cx="144" cy="116" rx="7" ry="4.5" fill="#FF758F"/>
+                    <path d="M92,120 Q110,144 128,120 Z" fill="#991B1B"/>
+                    <path d="M100,131 Q110,124 120,131 Q110,138 100,131 Z" fill="#FB7185"/>
+                </svg>
+            `,
+
+            // 3. SANDWICH (3D Isometric Cute Toast Sandwich)
+            sandwich: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="190" rx="72" ry="14" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Bottom Bread Slice -->
+                    <path d="M40,132 L110,168 L180,132 L180,148 L110,184 L40,148 Z" fill="#D97706"/>
+                    <polygon points="40,132 110,96 180,132 110,168" fill="#FDE68A"/>
+                    <!-- Cheese Layer -->
+                    <polygon points="36,120 110,84 184,120 110,156" fill="#FACC15"/>
+                    <!-- Tomato & Lettuce Layer -->
+                    <path d="M36,112 Q55,124 74,114 Q92,128 110,118 Q128,128 146,114 Q165,124 184,112 L110,76 Z" fill="#4ADE80"/>
+                    <ellipse cx="82" cy="106" rx="18" ry="9" fill="#EF4444"/>
+                    <ellipse cx="138" cy="106" rx="18" ry="9" fill="#EF4444"/>
+                    <!-- Top Bread Slice -->
+                    <path d="M40,94 L110,130 L180,94 L180,108 L110,144 L40,108 Z" fill="#D97706"/>
+                    <path d="M40,94 C35,84 52,72 66,76 L110,54 L154,76 C168,72 185,84 180,94 L110,130 Z" fill="#FDE68A" stroke="#E09F3E" stroke-width="4"/>
+                    <!-- Cute Eyes & Smile on Top Bread -->
+                    <circle cx="94" cy="90" r="6" fill="#1E293B"/>
+                    <circle cx="96" cy="88" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="126" cy="90" r="6" fill="#1E293B"/>
+                    <circle cx="128" cy="88" r="2.2" fill="#FFFFFF"/>
+                    <path d="M103,98 Q110,105 117,98" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // 4. EGG (Kawaii Sunny-Side Up Egg)
+            egg: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <defs>
+                        <radialGradient id="eggWhite" cx="45%" cy="40%" r="55%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="85%" stop-color="#F8FAFC"/>
+                            <stop offset="100%" stop-color="#E2E8F0"/>
+                        </radialGradient>
+                        <radialGradient id="eggYolk" cx="38%" cy="35%" r="60%">
+                            <stop offset="0%" stop-color="#FFE169"/>
+                            <stop offset="70%" stop-color="#F59E0B"/>
+                            <stop offset="100%" stop-color="#D97706"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="110" cy="192" rx="68" ry="12" fill="rgba(0,0,0,0.1)"/>
+                    <!-- Fluffy Egg White -->
+                    <path d="M110,32 C158,32 188,68 186,112 C184,156 152,184 108,184 C62,184 32,152 34,108 C36,64 64,32 110,32 Z" fill="url(#eggWhite)" stroke="#E2E8F0" stroke-width="3"/>
+                    <!-- Plump Golden Yolk -->
+                    <circle cx="110" cy="110" r="44" fill="url(#eggYolk)"/>
+                    <ellipse cx="94" cy="90" rx="10" ry="6" transform="rotate(-25 94 90)" fill="#FFFBEB" opacity="0.75"/>
+                    <!-- Kawaii Face on Yolk -->
+                    <circle cx="96" cy="108" r="6.5" fill="#1E293B"/>
+                    <circle cx="98" cy="106" r="2.5" fill="#FFFFFF"/>
+                    <circle cx="124" cy="108" r="6.5" fill="#1E293B"/>
+                    <circle cx="126" cy="106" r="2.5" fill="#FFFFFF"/>
+                    <ellipse cx="86" cy="116" rx="5.5" ry="3.5" fill="#FF758F" opacity="0.8"/>
+                    <ellipse cx="134" cy="116" rx="5.5" ry="3.5" fill="#FF758F" opacity="0.8"/>
+                    <path d="M103,115 Q110,123 117,115" fill="none" stroke="#1E293B" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // 5. FRENCH FRIES (Cute Red Fries Box with Golden Fries)
+            french_fries: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="194" rx="64" ry="12" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Golden Crispy Fries -->
+                    <rect x="58" y="42" width="18" height="80" rx="7" transform="rotate(-10 58 42)" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/>
+                    <rect x="80" y="32" width="19" height="85" rx="7" transform="rotate(-3 80 32)" fill="#FDE047" stroke="#D97706" stroke-width="2.5"/>
+                    <rect x="102" y="28" width="19" height="88" rx="7" fill="#FACC15" stroke="#D97706" stroke-width="2.5"/>
+                    <rect x="124" y="34" width="19" height="85" rx="7" transform="rotate(4 124 34)" fill="#FDE047" stroke="#D97706" stroke-width="2.5"/>
+                    <rect x="144" y="44" width="18" height="80" rx="7" transform="rotate(11 144 44)" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/>
+                    <!-- Red Fries Carton -->
+                    <path d="M46,92 Q110,108 174,92 L162,176 Q160,186 148,186 L72,186 Q60,186 58,176 Z" fill="#EF233C"/>
+                    <!-- White Stripe Detail -->
+                    <path d="M56,162 Q110,170 164,162" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Cute Eyes & Cat-like Smile -->
+                    <circle cx="88" cy="132" r="9" fill="#1E293B"/>
+                    <circle cx="91" cy="129" r="3.2" fill="#FFFFFF"/>
+                    <circle cx="132" cy="132" r="9" fill="#1E293B"/>
+                    <circle cx="135" cy="129" r="3.2" fill="#FFFFFF"/>
+                    <path d="M101,143 Q105.5,150 110,143 Q114.5,150 119,143" fill="none" stroke="#1E293B" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // 6. BANANA (Plump Cute 3D Yellow Banana)
+            banana: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <defs>
+                        <linearGradient id="bananaGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFF066"/>
+                            <stop offset="60%" stop-color="#FFD100"/>
+                            <stop offset="100%" stop-color="#EAB308"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="112" cy="192" rx="60" ry="12" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Banana Body -->
+                    <path d="M104,34 C112,30 120,34 118,44 C104,88 118,136 164,154 C172,158 172,170 162,176 C126,194 74,180 56,140 C40,104 54,62 96,42 Z" fill="url(#bananaGrad)" stroke="#CA8A04" stroke-width="3"/>
+                    <!-- Stem & Tip -->
+                    <rect x="103" y="24" width="12" height="14" rx="4" transform="rotate(15 103 24)" fill="#854D0E"/>
+                    <circle cx="167" cy="165" r="6" fill="#713F12"/>
+                    <!-- Cute Eyes & Smile -->
+                    <circle cx="82" cy="106" r="7" fill="#1E293B"/>
+                    <circle cx="84" cy="104" r="2.5" fill="#FFFFFF"/>
+                    <circle cx="110" cy="112" r="7" fill="#1E293B"/>
+                    <circle cx="112" cy="110" r="2.5" fill="#FFFFFF"/>
+                    <path d="M88,122 Q95,132 103,124" fill="#EF4444" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // 7. APPLE (Glossy Red 3D Kawaii Apple)
+            apple: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <defs>
+                        <radialGradient id="appleRed" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FF758F"/>
+                            <stop offset="45%" stop-color="#E63946"/>
+                            <stop offset="100%" stop-color="#9B2226"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="110" cy="192" rx="58" ry="12" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Stem & Leaf -->
+                    <path d="M110,62 Q112,38 122,30" fill="none" stroke="#7F4F24" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M114,48 C132,26 164,32 162,50 C152,62 126,58 114,48 Z" fill="#52B788"/>
+                    <!-- Plump Apple Body -->
+                    <path d="M110,66 C82,52 44,68 44,114 C44,158 76,184 102,182 C108,181 112,181 118,182 C144,184 176,158 176,114 C176,68 138,52 110,66 Z" fill="url(#appleRed)"/>
+                    <!-- Glossy Highlight -->
+                    <ellipse cx="72" cy="86" rx="12" ry="7" transform="rotate(-30 72 86)" fill="#FFFFFF" opacity="0.45"/>
+                    <!-- Cute Eyes & Smile -->
+                    <circle cx="88" cy="116" r="8" fill="#1E293B"/>
+                    <circle cx="91" cy="113" r="3" fill="#FFFFFF"/>
+                    <circle cx="132" cy="116" r="8" fill="#1E293B"/>
+                    <circle cx="135" cy="113" r="3" fill="#FFFFFF"/>
+                    <path d="M98,132 Q110,144 122,132" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // 8. STRAWBERRY (Sweet 3D Red Strawberry with Green Crown)
+            strawberry: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <defs>
+                        <radialGradient id="berryGrad" cx="38%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FF758F"/>
+                            <stop offset="50%" stop-color="#E63946"/>
+                            <stop offset="100%" stop-color="#A4133C"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="110" cy="192" rx="50" ry="11" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Berry Body -->
+                    <path d="M54,76 C54,50 166,50 166,76 C166,128 132,180 110,182 C88,180 54,128 54,76 Z" fill="url(#berryGrad)"/>
+                    <!-- Yellow Seeds -->
+                    <g fill="#FFE169">
+                        <ellipse cx="76" cy="96" rx="3" ry="4.5"/>
+                        <ellipse cx="110" cy="92" rx="3" ry="4.5"/>
+                        <ellipse cx="144" cy="96" rx="3" ry="4.5"/>
+                        <ellipse cx="88" cy="126" rx="3" ry="4.5"/>
+                        <ellipse cx="132" cy="126" rx="3" ry="4.5"/>
+                        <ellipse cx="110" cy="154" rx="3" ry="4.5"/>
+                    </g>
+                    <!-- Green Leafy Crown -->
+                    <path d="M110,32 L110,54 M66,64 Q88,52 110,64 Q132,52 154,64 Q136,78 110,70 Q84,78 66,64 Z" fill="#40916C" stroke="#2D6A4F" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Cute Eyes & Smile -->
+                    <circle cx="94" cy="112" r="6.5" fill="#1E293B"/>
+                    <circle cx="96" cy="110" r="2.4" fill="#FFFFFF"/>
+                    <circle cx="126" cy="112" r="6.5" fill="#1E293B"/>
+                    <circle cx="128" cy="110" r="2.4" fill="#FFFFFF"/>
+                    <path d="M103,124 Q110,132 117,124" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // 9. ORANGE (Cute Round 3D Orange with Leaves)
+            orange: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <defs>
+                        <radialGradient id="orangeGrad" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FFB703"/>
+                            <stop offset="55%" stop-color="#FB8500"/>
+                            <stop offset="100%" stop-color="#D95D00"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="110" cy="192" rx="56" ry="12" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Two Green Leaves -->
+                    <path d="M108,54 C84,32 54,40 58,56 C72,66 96,62 108,54 Z" fill="#40916C"/>
+                    <path d="M110,52 C122,26 146,24 148,38 C142,50 122,54 110,52 Z" fill="#52B788"/>
+                    <!-- Plump Orange Sphere -->
+                    <circle cx="110" cy="118" r="64" fill="url(#orangeGrad)"/>
+                    <!-- Citrus Dimples -->
+                    <circle cx="72" cy="92" r="2" fill="#D95D00" opacity="0.5"/>
+                    <circle cx="148" cy="96" r="2" fill="#D95D00" opacity="0.5"/>
+                    <circle cx="76" cy="144" r="2" fill="#D95D00" opacity="0.5"/>
+                    <!-- Big Cute Eyes & Happy Mouth -->
+                    <circle cx="88" cy="114" r="9" fill="#1E293B"/>
+                    <circle cx="91" cy="111" r="3.2" fill="#FFFFFF"/>
+                    <circle cx="132" cy="114" r="9" fill="#1E293B"/>
+                    <circle cx="135" cy="111" r="3.2" fill="#FFFFFF"/>
+                    <ellipse cx="75" cy="126" rx="6" ry="3.5" fill="#FF4D6D" opacity="0.6"/>
+                    <ellipse cx="145" cy="126" rx="6" ry="3.5" fill="#FF4D6D" opacity="0.6"/>
+                    <path d="M98,130 Q110,146 122,130 Z" fill="#991B1B"/>
+                </svg>
+            `,
+
+            // 10. ICE CREAM (Pink Strawberry Ice Cream Cone with Sprinkles)
+            ice_cream: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="196" rx="42" ry="10" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Waffle Cone -->
+                    <polygon points="74,104 146,104 110,190" fill="#E09F3E" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M84,122 L124,158 M94,148 L116,170 M136,122 L96,158 M126,148 L104,170" stroke="#B45309" stroke-width="2.5" opacity="0.55"/>
+                    <!-- Big Strawberry Ice Cream Scoop -->
+                    <circle cx="110" cy="74" r="44" fill="#FF8FA3"/>
+                    <path d="M62,92 Q74,106 86,94 Q98,108 110,94 Q122,108 134,94 Q146,106 158,92 C158,76 62,76 62,92 Z" fill="#FF758F"/>
+                    <!-- Colorful Sprinkles -->
+                    <rect x="86" y="46" width="8" height="3.5" rx="2" transform="rotate(-25 86 46)" fill="#38BDF8"/>
+                    <rect x="112" y="40" width="8" height="3.5" rx="2" transform="rotate(15 112 40)" fill="#FACC15"/>
+                    <rect x="132" y="52" width="8" height="3.5" rx="2" transform="rotate(40 132 52)" fill="#4ADE80"/>
+                    <!-- Cute Eyes & Smile on Scoop -->
+                    <circle cx="95" cy="74" r="6" fill="#1E293B"/>
+                    <circle cx="97" cy="72" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="125" cy="74" r="6" fill="#1E293B"/>
+                    <circle cx="127" cy="72" r="2.2" fill="#FFFFFF"/>
+                    <path d="M103,84 Q110,91 117,84" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // DRINK 1: MILK (Fresh Glass of Creamy Milk)
+            milk: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="192" rx="52" ry="12" fill="rgba(0,0,0,0.1)"/>
+                    <!-- Glass Outer -->
+                    <path d="M64,44 L156,44 L144,176 Q142,186 130,186 L90,186 Q78,186 76,176 Z" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="4"/>
+                    <!-- Creamy White Milk Fill -->
+                    <path d="M68,66 L152,66 L142,172 Q140,180 130,180 L90,180 Q80,180 78,172 Z" fill="#FFFFFF"/>
+                    <ellipse cx="110" cy="66" rx="42" ry="9" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+                    <ellipse cx="110" cy="44" rx="46" ry="10" fill="none" stroke="#93C5FD" stroke-width="4"/>
+                    <!-- Cute Face on Milk Glass -->
+                    <circle cx="94" cy="122" r="6.5" fill="#1E293B"/>
+                    <circle cx="96" cy="120" r="2.4" fill="#FFFFFF"/>
+                    <circle cx="126" cy="122" r="6.5" fill="#1E293B"/>
+                    <circle cx="128" cy="120" r="2.4" fill="#FFFFFF"/>
+                    <ellipse cx="83" cy="130" rx="5.5" ry="3.5" fill="#FDA4AF"/>
+                    <ellipse cx="137" cy="130" rx="5.5" ry="3.5" fill="#FDA4AF"/>
+                    <path d="M103,130 Q110,137 117,130" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // DRINK 2: ORANGE JUICE (3D Kawaii Cup with Striped Straw & Orange Slice)
+            orange_juice: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="194" rx="52" ry="11" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Striped Straw -->
+                    <rect x="78" y="24" width="12" height="54" rx="5" transform="rotate(-15 78 24)" fill="#FFFFFF" stroke="#FB7185" stroke-width="3"/>
+                    <!-- Orange Slice & Leaf Garnish -->
+                    <circle cx="152" cy="68" r="24" fill="#FB8500" stroke="#FFB703" stroke-width="4"/>
+                    <circle cx="152" cy="68" r="16" fill="#FFD166"/>
+                    <path d="M132,48 C134,28 152,24 154,38 C148,46 138,48 132,48 Z" fill="#52B788"/>
+                    <!-- Cute Orange Juice Cup -->
+                    <path d="M64,74 L156,74 L144,174 Q142,184 130,184 L90,184 Q78,184 76,174 Z" fill="#FF9E00"/>
+                    <path d="M64,74 L156,74 L152,118 L68,118 Z" fill="#FFEDD5" opacity="0.85"/>
+                    <!-- Happy Kawaii Face -->
+                    <path d="M84,102 Q91,92 98,102" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M122,102 Q129,92 136,102" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="82" cy="110" rx="6" ry="3.5" fill="#FF758F"/>
+                    <ellipse cx="138" cy="110" rx="6" ry="3.5" fill="#FF758F"/>
+                    <path d="M103,108 Q110,116 117,108" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // DRINK 3: APPLE JUICE (Cute 3D Juice Box with Red Apple Emblem & Straw)
+            apple_juice: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="194" rx="54" ry="11" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Straw -->
+                    <path d="M96,52 L96,26 L116,20" fill="none" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- 3D Juice Carton Body -->
+                    <rect x="64" y="54" width="92" height="128" rx="18" fill="#FBBF24" stroke="#F59E0B" stroke-width="4"/>
+                    <rect x="64" y="54" width="92" height="22" rx="10" fill="#F8FAFC"/>
+                    <!-- Mini Red Apple Badge on Side -->
+                    <circle cx="144" cy="128" r="16" fill="#E63946"/>
+                    <path d="M144,112 C148,104 156,104 156,110" fill="none" stroke="#40916C" stroke-width="3"/>
+                    <!-- Big Cute Eyes & Smile -->
+                    <circle cx="94" cy="106" r="8.5" fill="#1E293B"/>
+                    <circle cx="97" cy="103" r="3" fill="#FFFFFF"/>
+                    <circle cx="126" cy="106" r="8.5" fill="#1E293B"/>
+                    <circle cx="129" cy="103" r="3" fill="#FFFFFF"/>
+                    <ellipse cx="82" cy="118" rx="5.5" ry="3.5" fill="#FF4D6D"/>
+                    <ellipse cx="138" cy="118" rx="5.5" ry="3.5" fill="#FF4D6D"/>
+                    <path d="M98,124 Q110,136 122,124" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // DRINK 4: WATER (Kawaii Sky-Blue Water Glass)
+            water: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="192" rx="52" ry="12" fill="rgba(0,0,0,0.1)"/>
+                    <!-- Glass Outline -->
+                    <path d="M62,48 L158,48 L146,174 Q144,186 130,186 L90,186 Q76,186 74,174 Z" fill="#E0F7FA" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+                    <!-- Refreshing Blue Water -->
+                    <path d="M67,78 L153,78 L143,170 Q141,180 130,180 L90,180 Q79,180 77,170 Z" fill="#67E8F9"/>
+                    <ellipse cx="110" cy="78" rx="43" ry="8" fill="#A5F3FC"/>
+                    <!-- Cute Bubbles -->
+                    <circle cx="84" cy="102" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+                    <circle cx="138" cy="154" r="4" fill="#FFFFFF" opacity="0.8"/>
+                    <!-- Kawaii Face -->
+                    <circle cx="94" cy="130" r="6.5" fill="#1E293B"/>
+                    <circle cx="96" cy="128" r="2.4" fill="#FFFFFF"/>
+                    <circle cx="126" cy="130" r="6.5" fill="#1E293B"/>
+                    <circle cx="128" cy="128" r="2.4" fill="#FFFFFF"/>
+                    <ellipse cx="83" cy="139" rx="6" ry="3.8" fill="#FF4D6D"/>
+                    <ellipse cx="137" cy="139" rx="6" ry="3.8" fill="#FF4D6D"/>
+                    <path d="M104,136 Q110,143 116,136" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // DRINK 5: SMOOTHIE (Pink Strawberry Smoothie with Whipped Cream & Berry)
+            smoothie: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="194" rx="48" ry="11" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Red & White Striped Straw -->
+                    <rect x="74" y="28" width="11" height="58" rx="5" transform="rotate(-18 74 28)" fill="#FF4D6D" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <!-- Whipped Cream Swirl -->
+                    <path d="M74,96 C74,76 92,70 110,54 C128,70 146,76 146,96 Z" fill="#FFF8F0" stroke="#F1E5D8" stroke-width="3"/>
+                    <!-- Strawberry Garnish -->
+                    <path d="M126,72 C126,60 156,60 156,72 C156,88 145,102 141,102 C137,102 126,88 126,72 Z" fill="#E63946"/>
+                    <path d="M132,63 Q141,56 150,63" fill="none" stroke="#40916C" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Pink Fluted Smoothie Cup -->
+                    <path d="M68,96 L152,96 L142,174 Q140,184 128,184 L92,184 Q80,184 78,174 Z" fill="#FF758F"/>
+                    <!-- Cute Face on Cup -->
+                    <circle cx="96" cy="138" r="6.5" fill="#1E293B"/>
+                    <circle cx="98" cy="136" r="2.4" fill="#FFFFFF"/>
+                    <circle cx="124" cy="138" r="6.5" fill="#1E293B"/>
+                    <circle cx="126" cy="136" r="2.4" fill="#FFFFFF"/>
+                    <path d="M103,148 Q110,155 117,148" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `,
+
+            // DRINK 6: CHOCOLATE MILK (Rich Choco Mug with Swirl & Cute Face)
+            chocolate_milk: () => `
+                <svg viewBox="0 0 220 220" class="w-full h-full cute-3d-svg">
+                    <ellipse cx="110" cy="192" rx="54" ry="12" fill="rgba(0,0,0,0.12)"/>
+                    <!-- Mug Handle -->
+                    <path d="M66,78 L48,78 Q38,78 38,90 L38,136 Q38,148 48,148 L68,148" fill="none" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+                    <!-- Glass Mug Outer -->
+                    <path d="M64,52 L156,52 L146,174 Q144,186 132,186 L88,186 Q76,186 74,174 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="4"/>
+                    <!-- Rich Chocolate Milk Fill -->
+                    <path d="M68,72 L152,72 L143,170 Q141,180 132,180 L88,180 Q79,180 77,170 Z" fill="#7F4F24"/>
+                    <ellipse cx="110" cy="72" rx="42" ry="9" fill="#9C6644"/>
+                    <!-- Cute Face -->
+                    <circle cx="94" cy="124" r="6.5" fill="#FFFFFF"/>
+                    <circle cx="95.5" cy="122.5" r="2.5" fill="#1E293B"/>
+                    <circle cx="126" cy="124" r="6.5" fill="#FFFFFF"/>
+                    <circle cx="127.5" cy="122.5" r="2.5" fill="#1E293B"/>
+                    <path d="M103,134 Q110,141 117,134" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            `
+        };
+
+        /* ============================================================================
+           2. CURRICULUM DATA (EXACTLY 10 FOODS & 6 DRINKS + SPEAKING SENTENCES)
+        ============================================================================ */
+        const FOODS_DATA = [
+            { id: 'hamburger', word: 'Hamburger', sentence: 'I like hamburgers!', question: 'Do you like hamburgers?', answer: 'Yes, I do!', color: 'bg-amber-50 border-amber-200', art: CUTE_ART.hamburger },
+            { id: 'pizza', word: 'Pizza', sentence: 'I like pizza!', question: 'Do you like pizza?', answer: 'Yes, I do!', color: 'bg-orange-50 border-orange-200', art: CUTE_ART.pizza },
+            { id: 'sandwich', word: 'Sandwich', sentence: 'I want a sandwich!', question: 'What do you want?', answer: 'I want a sandwich.', color: 'bg-yellow-50 border-yellow-200', art: CUTE_ART.sandwich },
+            { id: 'egg', word: 'Egg', sentence: 'I like eggs!', question: 'Do you like eggs?', answer: 'Yes, I do!', color: 'bg-sky-50 border-sky-200', art: CUTE_ART.egg },
+            { id: 'french_fries', word: 'French fries', sentence: 'I like French fries!', question: 'Do you like French fries?', answer: 'Yes, I do!', color: 'bg-rose-50 border-rose-200', art: CUTE_ART.french_fries },
+            { id: 'banana', word: 'Banana', sentence: 'I like bananas!', question: 'What do you want?', answer: 'I want a banana.', color: 'bg-yellow-50 border-yellow-200', art: CUTE_ART.banana },
+            { id: 'apple', word: 'Apple', sentence: 'I like apples!', question: 'Do you like apples?', answer: 'Yes, I do!', color: 'bg-red-50 border-red-200', art: CUTE_ART.apple },
+            { id: 'strawberry', word: 'Strawberry', sentence: 'I like strawberries!', question: 'What do you want?', answer: 'I want a strawberry.', color: 'bg-pink-50 border-pink-200', art: CUTE_ART.strawberry },
+            { id: 'orange', word: 'Orange', sentence: 'I like oranges!', question: 'Do you like oranges?', answer: 'Yes, I do!', color: 'bg-orange-50 border-orange-200', art: CUTE_ART.orange },
+            { id: 'ice_cream', word: 'Ice cream', sentence: 'I want ice cream!', question: 'Do you like ice cream?', answer: 'Yes, I do!', color: 'bg-pink-50 border-pink-200', art: CUTE_ART.ice_cream }
+        ];
+
+        const DRINKS_DATA = [
+            { id: 'milk', word: 'Milk', sentence: 'I like milk!', question: 'What do you want?', answer: 'I want milk.', color: 'bg-sky-50 border-sky-200', art: CUTE_ART.milk },
+            { id: 'orange_juice', word: 'Orange juice', sentence: 'I like orange juice!', question: 'Do you like orange juice?', answer: 'Yes, I do!', color: 'bg-orange-50 border-orange-200', art: CUTE_ART.orange_juice },
+            { id: 'apple_juice', word: 'Apple juice', sentence: 'I want apple juice!', question: 'What do you want?', answer: 'I want apple juice.', color: 'bg-amber-50 border-amber-200', art: CUTE_ART.apple_juice },
+            { id: 'water', word: 'Water', sentence: 'I want water!', question: 'What do you want?', answer: 'I want water.', color: 'bg-cyan-50 border-cyan-200', art: CUTE_ART.water },
+            { id: 'smoothie', word: 'Smoothie', sentence: 'I like smoothies!', question: 'Do you like smoothies?', answer: 'Yes, I do!', color: 'bg-pink-50 border-pink-200', art: CUTE_ART.smoothie },
+            { id: 'chocolate_milk', word: 'Chocolate milk', sentence: 'I like chocolate milk!', question: 'Do you like chocolate milk?', answer: 'Yes, I do!', color: 'bg-amber-50 border-amber-200', art: CUTE_ART.chocolate_milk }
+        ];
+
+        const ALL_ITEMS = [...FOODS_DATA, ...DRINKS_DATA];
+
+        /* ============================================================================
+           3. AUDIO & SPEECH ENGINE (AMERICAN ENGLISH TTS + WEB AUDIO SOUND EFFECTS)
+           - Ensures zero overlapping audio (cancels prior utterance before speaking)
+           - Slow, clear child-friendly speech rate (0.82)
+           - Synthesizes joyful chimes, gentle try-again boops, celebration fanfare,
+             and optional soft lullaby background music via Web Audio API.
+        ============================================================================ */
+        const AudioEngine = {
+            ctx: null,
+            selectedVoice: null,
+            speechSupported: 'speechSynthesis' in window,
+            musicPlaying: false,
+            musicInterval: null,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+                this.loadVoices();
+            },
+
+            loadVoices() {
+                if (!this.speechSupported) return;
+                const pickVoice = () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    if (!voices.length) return;
+                    // Prioritize natural American English voices
+                    this.selectedVoice =
+                        voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Jenny') || v.name.includes('Aria'))) ||
+                        voices.find(v => v.lang === 'en-US') ||
+                        voices.find(v => v.lang.startsWith('en'));
+                };
+                pickVoice();
+                window.speechSynthesis.onvoiceschanged = pickVoice;
+            },
+
+            stopAllSpeech() {
+                if (this.speechSupported) {
+                    window.speechSynthesis.cancel();
+                }
+            },
+
+            speak(text, onEndCallback = null) {
+                this.init();
+                if (!this.speechSupported) {
+                    showToast('🔊 ' + text, 'bg-sky-500');
+                    if (onEndCallback) setTimeout(onEndCallback, 900);
+                    return;
+                }
+
+                try {
+                    // Cancel any ongoing speech so audio never overlaps
+                    window.speechSynthesis.cancel();
+
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'en-US';
+                    if (this.selectedVoice) {
+                        utterance.voice = this.selectedVoice;
+                    }
+                    // Slow, warm, clear toddler-friendly speed & pitch
+                    utterance.rate = 0.82;
+                    utterance.pitch = 1.12;
+                    utterance.volume = 1.0;
+
+                    utterance.onend = () => {
+                        if (onEndCallback) onEndCallback();
+                    };
+                    utterance.onerror = () => {
+                        if (onEndCallback) onEndCallback();
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (e) {
+                    console.warn('Speech synthesis error:', e);
+                    if (onEndCallback) onEndCallback();
+                }
+            },
+
+            // Play a cute pop sound on button/card tap
+            playPop() {
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.09);
+                gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.1);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.1);
+            },
+
+            // Happy sparkling arpeggio for right answers
+            playSuccess() {
+                this.init();
+                if (!this.ctx) return;
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    const start = this.ctx.currentTime + idx * 0.09;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.22, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.36);
+                });
+            },
+
+            // Gentle soft boop for wrong answer (zero pressure)
+            playGentleRetry() {
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(340, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(260, this.ctx.currentTime + 0.22);
+                gain.gain.setValueAtTime(0.16, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.24);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.25);
+            },
+
+            // Celebration Fanfare
+            playCelebration() {
+                this.init();
+                if (!this.ctx) return;
+                const melody = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                const times = [0, 0.12, 0.24, 0.36, 0.54, 0.68];
+                melody.forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    const t = this.ctx.currentTime + times[i];
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0.24, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.44);
+                });
+            },
+
+            // Very soft background music box loop (never overpowers speech)
+            toggleMusic() {
+                this.init();
+                this.musicPlaying = !this.musicPlaying;
+                const iconEl = document.getElementById('musicIcon');
+                const labelEl = document.getElementById('musicLabel');
+
+                if (this.musicPlaying) {
+                    iconEl.textContent = '🎶';
+                    labelEl.textContent = 'MUSIC ON';
+                    const notes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+                    let step = 0;
+                    this.musicInterval = setInterval(() => {
+                        if (!this.musicPlaying || !this.ctx) return;
+                        // Duck music volume if speech is currently active
+                        if (window.speechSynthesis && window.speechSynthesis.speaking) return;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(notes[step % notes.length], this.ctx.currentTime);
+                        gain.gain.setValueAtTime(0.035, this.ctx.currentTime); // Very gentle background volume
+                        gain.gain.exponentialRampToValueAtTime(0.0005, this.ctx.currentTime + 0.45);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start();
+                        osc.stop(this.ctx.currentTime + 0.46);
+                        step++;
+                    }, 520);
+                } else {
+                    iconEl.textContent = '🎵';
+                    labelEl.textContent = 'MUSIC OFF';
+                    if (this.musicInterval) clearInterval(this.musicInterval);
+                }
+            }
+        };
+
+        function toggleBackgroundMusic() {
+            AudioEngine.toggleMusic();
+        }
+
+        /* ============================================================================
+           4. APPLICATION STATE & NAVIGATION
+        ============================================================================ */
+        const AppState = {
+            currentView: 'home', // 'home' | 'foods' | 'drinks' | 'games' | 'playGame' | 'celebration'
+            learnCategory: 'foods', // 'foods' | 'drinks'
+            learnIndex: 0,
+            listeningMode: false, // false = MODE A (SHOW WORD), true = MODE B (LISTENING MODE)
+            activeGameId: 1,
+            lastActivityType: 'foods', // used for PLAY AGAIN on End Screen
+            gameState: {}
+        };
+
+        let toastTimer = null;
+        function showToast(text, bgClass = 'bg-emerald-500', emoji = '⭐') {
+            const toast = document.getElementById('feedbackToast');
+            const bubble = document.getElementById('feedbackBubble');
+            const emojiEl = document.getElementById('feedbackEmoji');
+            const textEl = document.getElementById('feedbackText');
+
+            bubble.className = `px-8 py-4 rounded-full shadow-2xl border-4 border-white text-white font-bold text-2xl md:text-3xl flex items-center gap-3 ${bgClass}`;
+            emojiEl.textContent = emoji;
+            textEl.textContent = text;
+
+            toast.classList.remove('opacity-0', 'scale-90');
+            toast.classList.add('opacity-100', 'scale-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'scale-100');
+                toast.classList.add('opacity-0', 'scale-90');
+            }, 1650);
+        }
+
+        function navigateTo(view, param = null) {
+            AudioEngine.stopAllSpeech();
+            AudioEngine.playPop();
+
+            AppState.currentView = view;
+
+            if (view === 'foods') {
+                AppState.learnCategory = 'foods';
+                AppState.learnIndex = 0;
+                AppState.lastActivityType = 'foods';
+            } else if (view === 'drinks') {
+                AppState.learnCategory = 'drinks';
+                AppState.learnIndex = 0;
+                AppState.lastActivityType = 'drinks';
+            } else if (view === 'playGame' && param !== null) {
+                AppState.activeGameId = param;
+                AppState.lastActivityType = `game_${param}`;
+                initGame(param);
+            }
+
+            render();
+        }
+
+        /* ============================================================================
+           5. VIEW RENDERERS
+        ============================================================================ */
+        function render() {
+            const container = document.getElementById('appContainer');
+            switch (AppState.currentView) {
+                case 'home':
+                    container.innerHTML = renderHome();
+                    break;
+                case 'foods':
+                case 'drinks':
+                    container.innerHTML = renderVocabularyScreen();
+                    autoPlayCurrentVocab();
+                    break;
+                case 'games':
+                    container.innerHTML = renderGamesHub();
+                    break;
+                case 'playGame':
+                    container.innerHTML = renderActiveGame();
+                    onGameRendered();
+                    break;
+                case 'celebration':
+                    container.innerHTML = renderCelebrationScreen();
+                    triggerCelebrationEffects();
+                    break;
+            }
+        }
+
+        /* ----------------------------------------------------------------------------
+           VIEW 1: HOME SCREEN (3 Large 3D Cute Navigation Cards - Fits 1 Screen)
+        ---------------------------------------------------------------------------- */
+        function renderHome() {
+            return `
+                <section class="h-full flex flex-col items-center justify-evenly text-center py-1">
+                    <!-- Mascot Illustration Banner -->
+                    <div class="w-full max-w-[240px] sm:max-w-[310px] md:max-w-[350px] shrink-0 animate-float cursor-pointer" onclick="AudioEngine.speak('Hello! Let us learn English together!')">
+                        ${CUTE_ART.mascotsHero()}
+                    </div>
+
+                    <!-- Big Playful Title -->
+                    <div class="shrink-0">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-800 tracking-tight mb-1 drop-shadow-sm">
+                            <span class="text-rose-500">Yummy</span> <span class="text-sky-500">English!</span>
+                        </h1>
+                        <button onclick="AudioEngine.speak('Tap Foods, Drinks, or Funny Games!')" class="inline-flex items-center gap-2 bg-white/90 px-4 py-1 rounded-full shadow-sm border-2 border-amber-200 text-amber-700 font-bold text-sm sm:text-base hover:scale-105 transition">
+                            <span>🔊</span>
+                            <span>LISTEN & SPEAK</span>
+                        </button>
+                    </div>
+
+                    <!-- 3 LARGE NAVIGATION CARDS -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 md:gap-7 w-full max-w-5xl shrink-0">
+                        
+                        <!-- CARD 1: 10 FOODS -->
+                        <button onclick="navigateTo('foods')" class="clay-card clay-card-interactive p-3 sm:p-5 md:p-6 flex flex-col items-center justify-between bg-gradient-to-b from-amber-50 to-orange-100/80 border-amber-200 group">
+                            <div class="w-20 h-20 sm:w-32 sm:h-32 md:w-36 md:h-36 mb-2 transition-transform duration-300 group-hover:scale-110">
+                                ${CUTE_ART.hamburger()}
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-orange-500 text-white font-bold text-xs sm:text-sm mb-1 shadow-sm">
+                                10 ITEMS
+                            </span>
+                            <h2 class="text-lg sm:text-2xl md:text-3xl font-bold text-orange-700 tracking-wide leading-tight">
+                                10 FOODS
+                            </h2>
+                        </button>
+
+                        <!-- CARD 2: 6 DRINKS -->
+                        <button onclick="navigateTo('drinks')" class="clay-card clay-card-interactive p-3 sm:p-5 md:p-6 flex flex-col items-center justify-between bg-gradient-to-b from-sky-50 to-cyan-100/80 border-sky-200 group">
+                            <div class="w-20 h-20 sm:w-32 sm:h-32 md:w-36 md:h-36 mb-2 transition-transform duration-300 group-hover:scale-110">
+                                ${CUTE_ART.orange_juice()}
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-500 text-white font-bold text-xs sm:text-sm mb-1 shadow-sm">
+                                6 ITEMS
+                            </span>
+                            <h2 class="text-lg sm:text-2xl md:text-3xl font-bold text-sky-700 tracking-wide leading-tight">
+                                6 DRINKS
+                            </h2>
+                        </button>
+
+                        <!-- CARD 3: 6 FUNNY GAMES -->
+                        <button onclick="navigateTo('games')" class="clay-card clay-card-interactive p-3 sm:p-5 md:p-6 flex flex-col items-center justify-between bg-gradient-to-b from-pink-50 to-purple-100/80 border-pink-200 group">
+                            <div class="w-20 h-20 sm:w-32 sm:h-32 md:w-36 md:h-36 mb-2 transition-transform duration-300 group-hover:scale-110">
+                                ${CUTE_ART.pizza()}
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-500 text-white font-bold text-xs sm:text-sm mb-1 shadow-sm">
+                                PLAY & LEARN
+                            </span>
+                            <h2 class="text-lg sm:text-2xl md:text-3xl font-bold text-purple-700 tracking-wide leading-tight">
+                                6 GAMES
+                            </h2>
+                        </button>
+
+                    </div>
+                </section>
+            `;
+        }
+
+        /* ----------------------------------------------------------------------------
+           VIEW 2 & 3: VOCABULARY LEARNING SCREEN (10 FOODS & 6 DRINKS)
+           - Zero vertical scroll: Picture, Word, Replay, Speaking Bubbles, and
+             BACK / NEXT buttons all fit cleanly inside 100dvh on mobile, tablet & PC!
+        ---------------------------------------------------------------------------- */
+        function renderHome() {
+            return `
+                <section class="flex flex-col items-center text-center pt-2 md:pt-4">
+                    <!-- Mascot Illustration Banner -->
+                    <div class="w-full max-w-md mb-2 animate-float cursor-pointer" onclick="AudioEngine.speak('Hello! Let us learn English together!')">
+                        ${CUTE_ART.mascotsHero()}
+                    </div>
+
+                    <!-- Big Playful Title -->
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-800 tracking-tight mb-2 drop-shadow-sm">
+                        <span class="text-rose-500">Yummy</span> <span class="text-sky-500">English!</span>
+                    </h1>
+                    <button onclick="AudioEngine.speak('Tap Foods, Drinks, or Funny Games!')" class="mb-7 inline-flex items-center gap-2 bg-white/90 px-5 py-2 rounded-full shadow-sm border-2 border-amber-200 text-amber-700 font-bold text-lg hover:scale-105 transition">
+                        <span>🔊</span>
+                        <span>LISTEN & SPEAK</span>
+                    </button>
+
+                    <!-- 3 LARGE NAVIGATION CARDS -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full max-w-5xl">
+                        
+                        <!-- CARD 1: 10 FOODS -->
+                        <button onclick="navigateTo('foods')" class="clay-card clay-card-interactive p-6 md:p-8 flex flex-col items-center justify-between bg-gradient-to-b from-amber-50 to-orange-100/80 border-amber-200 group">
+                            <div class="w-40 h-40 md:w-44 md:h-44 mb-4 transition-transform duration-300 group-hover:scale-110">
+                                ${CUTE_ART.hamburger()}
+                            </div>
+                            <span class="px-4 py-1 rounded-full bg-orange-500 text-white font-bold text-sm md:text-base mb-2 shadow-sm">
+                                10 ITEMS
+                            </span>
+                            <h2 class="text-3xl md:text-4xl font-bold text-orange-700 tracking-wide">
+                                10 FOODS
+                            </h2>
+                        </button>
+
+                        <!-- CARD 2: 6 DRINKS -->
+                        <button onclick="navigateTo('drinks')" class="clay-card clay-card-interactive p-6 md:p-8 flex flex-col items-center justify-between bg-gradient-to-b from-sky-50 to-cyan-100/80 border-sky-200 group">
+                            <div class="w-40 h-40 md:w-44 md:h-44 mb-4 transition-transform duration-300 group-hover:scale-110">
+                                ${CUTE_ART.orange_juice()}
+                            </div>
+                            <span class="px-4 py-1 rounded-full bg-sky-500 text-white font-bold text-sm md:text-base mb-2 shadow-sm">
+                                6 ITEMS
+                            </span>
+                            <h2 class="text-3xl md:text-4xl font-bold text-sky-700 tracking-wide">
+                                6 DRINKS
+                            </h2>
+                        </button>
+
+                        <!-- CARD 3: 6 FUNNY GAMES -->
+                        <button onclick="navigateTo('games')" class="clay-card clay-card-interactive p-6 md:p-8 flex flex-col items-center justify-between bg-gradient-to-b from-pink-50 to-purple-100/80 border-pink-200 group">
+                            <div class="w-40 h-40 md:w-44 md:h-44 mb-4 transition-transform duration-300 group-hover:scale-110">
+                                ${CUTE_ART.pizza()}
+                            </div>
+                            <span class="px-4 py-1 rounded-full bg-purple-500 text-white font-bold text-sm md:text-base mb-2 shadow-sm">
+                                PLAY & LEARN
+                            </span>
+                            <h2 class="text-3xl md:text-4xl font-bold text-purple-700 tracking-wide">
+                                6 FUNNY GAMES
+                            </h2>
+                        </button>
+
+                    </div>
+                </section>
+            `;
+        }
+
+        /* ----------------------------------------------------------------------------
+           VIEW 2 & 3: VOCABULARY LEARNING SCREEN (10 FOODS & 6 DRINKS)
+           - Mode A: SHOW WORD (Picture + English Word + Speaking Sentences)
+           - Mode B: LISTENING MODE (Hides Word, Picture + Audio only)
+           - Tapping the large image replays the word audio
+           - Dedicated SPEAKER / REPLAY, SPEAKING SENTENCES, NEXT & BACK buttons
+        ---------------------------------------------------------------------------- */
+        function getCurrentList() {
+            return AppState.learnCategory === 'foods' ? FOODS_DATA : DRINKS_DATA;
+        }
+
+        function autoPlayCurrentVocab() {
+            const list = getCurrentList();
+            const item = list[AppState.learnIndex];
+            if (!item) return;
+            setTimeout(() => {
+                AudioEngine.speak(item.word);
+            }, 220);
+        }
+
+        function replayVocabWord() {
+            const list = getCurrentList();
+            const item = list[AppState.learnIndex];
+            const imgEl = document.getElementById('vocabIllustration');
+            if (imgEl) {
+                imgEl.classList.remove('animate-jelly');
+                void imgEl.offsetWidth; // force reflow
+                imgEl.classList.add('animate-jelly');
+            }
+            AudioEngine.speak(item.word);
+        }
+
+        function speakSampleSentence(text) {
+            AudioEngine.playPop();
+            AudioEngine.speak(text);
+        }
+
+        function toggleListeningMode(isListening) {
+            AudioEngine.playPop();
+            AppState.listeningMode = isListening;
+            render();
+        }
+
+        function nextVocabItem() {
+            const list = getCurrentList();
+            if (AppState.learnIndex < list.length - 1) {
+                AppState.learnIndex++;
+                AudioEngine.playPop();
+                render();
+            } else {
+                // Completed all 10 foods or 6 drinks -> Celebration!
+                navigateTo('celebration');
+            }
+        }
+
+        function prevVocabItem() {
+            if (AppState.learnIndex > 0) {
+                AppState.learnIndex--;
+                AudioEngine.playPop();
+                render();
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        function renderVocabularyScreen() {
+            const list = getCurrentList();
+            const item = list[AppState.learnIndex];
+            const total = list.length;
+            const currentNum = AppState.learnIndex + 1;
+            const isListening = AppState.listeningMode;
+
+            // Progress dots
+            const dotsHtml = list.map((_, idx) => `
+                <button onclick="AppState.learnIndex=${idx}; AudioEngine.playPop(); render();" 
+                    class="h-2.5 sm:h-3 rounded-full transition-all ${idx === AppState.learnIndex ? 'w-8 bg-rose-500' : 'w-2.5 sm:w-3 bg-slate-300 hover:bg-slate-400'}"
+                    aria-label="Item ${idx + 1}">
+                </button>
+            `).join('');
+
+            return `
+                <section class="h-full max-w-3xl w-full mx-auto flex flex-col justify-between items-center gap-2 py-1">
+                    
+                    <!-- Top Mode Switcher & Progress Dots -->
+                    <div class="w-full shrink-0 flex flex-col gap-1.5">
+                        <div class="w-full flex items-center justify-between gap-2">
+                            <div class="bg-white/90 px-3 py-1 rounded-full border-2 border-slate-200 font-bold text-slate-600 text-sm sm:text-base">
+                                ${AppState.learnCategory === 'foods' ? '🍔 FOODS' : '🥤 DRINKS'} • ${currentNum}/${total}
+                            </div>
+
+                            <div class="bg-white/90 p-1 rounded-full border-2 border-sky-200 flex items-center gap-1 shadow-sm">
+                                <button onclick="toggleListeningMode(false)" 
+                                    class="px-3 py-1 rounded-full font-bold text-xs sm:text-sm transition ${!isListening ? 'bg-sky-500 text-white shadow' : 'text-slate-600 hover:bg-slate-100'}">
+                                    👀 SHOW WORD
+                                </button>
+                                <button onclick="toggleListeningMode(true)" 
+                                    class="px-3 py-1 rounded-full font-bold text-xs sm:text-sm transition ${isListening ? 'bg-purple-500 text-white shadow' : 'text-slate-600 hover:bg-slate-100'}">
+                                    👂 LISTENING
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Dots -->
+                        <div class="flex items-center justify-center gap-1.5">
+                            ${dotsHtml}
+                        </div>
+                    </div>
+
+                    <!-- MAIN FOCUS CARD (Flexes smoothly to fit remaining screen height) -->
+                    <div class="clay-card ${item.color} flex-1 min-h-0 w-full px-4 py-3 sm:px-6 sm:py-4 flex flex-col items-center justify-between text-center relative overflow-hidden">
+                        
+                        <!-- Large Tappable 3D Cute Illustration (Responsive height based on viewport) -->
+                        <button id="vocabIllustration" onclick="replayVocabWord()" 
+                            class="flex-1 min-h-0 max-h-[26vh] sm:max-h-[30vh] aspect-square cursor-pointer focus:outline-none animate-float flex items-center justify-center"
+                            title="Tap to listen!">
+                            ${item.art()}
+                        </button>
+
+                        <!-- Word Display + Replay Button Row -->
+                        <div class="shrink-0 flex flex-col items-center gap-1.5 my-1">
+                            <div class="min-h-[42px] sm:min-h-[54px] flex items-center justify-center">
+                                ${!isListening ? `
+                                    <h2 class="text-3xl sm:text-5xl font-bold text-slate-800 tracking-wide leading-none">
+                                        ${item.word}
+                                    </h2>
+                                ` : `
+                                    <button onclick="replayVocabWord()" class="px-5 py-1.5 rounded-full bg-purple-100 border-2 border-purple-300 text-purple-700 font-bold text-lg sm:text-xl flex items-center gap-2 animate-pulse">
+                                        <span>👂</span>
+                                        <span>LISTEN!</span>
+                                    </button>
+                                `}
+                            </div>
+
+                            <!-- BIG REPLAY / SPEAKER BUTTON -->
+                            <button onclick="replayVocabWord()" class="btn-3d btn-pink px-6 py-2 sm:px-8 sm:py-2.5 text-lg sm:text-2xl flex items-center gap-2 animate-pulse-ring">
+                                <span class="text-xl sm:text-2xl">🔊</span>
+                                <span>REPLAY</span>
+                            </button>
+                        </div>
+
+                        <!-- SPEAKING PRACTICE BUBBLES (Compact 2-column row inside same screen) -->
+                        <div class="w-full shrink-0 pt-2 border-t-2 border-slate-200/70">
+                            <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                                <button onclick="speakSampleSentence('${item.sentence.replace(/'/g, "\\'")}')" 
+                                    class="btn-3d btn-blue px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-base md:text-lg flex items-center justify-center gap-1.5 truncate">
+                                    <span>💬</span>
+                                    <span class="truncate">"${item.sentence}"</span>
+                                </button>
+                                <button onclick="speakSampleSentence('${item.question.replace(/'/g, "\\'")} ${item.answer.replace(/'/g, "\\'")}')" 
+                                    class="btn-3d btn-green px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-base md:text-lg flex items-center justify-center gap-1.5 truncate">
+                                    <span>🙋</span>
+                                    <span class="truncate">"${item.answer}"</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- LARGE BACK & NEXT NAVIGATION BUTTONS (Always visible on same screen!) -->
+                    <div class="w-full shrink-0 flex items-center justify-between gap-3 sm:gap-4 pb-1">
+                        <button onclick="prevVocabItem()" class="btn-3d btn-white flex-1 py-2.5 sm:py-3.5 text-xl sm:text-2xl flex items-center justify-center gap-2">
+                            <span>⬅️</span>
+                            <span>BACK</span>
+                        </button>
+                        <button onclick="nextVocabItem()" class="btn-3d btn-yellow flex-1 py-2.5 sm:py-3.5 text-xl sm:text-2xl flex items-center justify-center gap-2">
+                            <span>${currentNum === total ? 'FINISH' : 'NEXT'}</span>
+                            <span>${currentNum === total ? '🎉' : '➡️'}</span>
+                        </button>
+                    </div>
+
+                </section>
+            `;
+        }
+
+        /* ----------------------------------------------------------------------------
+           VIEW 4: 6 FUNNY GAMES HUB (Fits cleanly in 1 screen)
+        ---------------------------------------------------------------------------- */
+        const GAMES_LIST = [
+            { id: 1, title: 'LISTEN & CHOOSE', badge: 'GAME 01', icon: '👂', bg: 'from-rose-50 to-pink-100 border-rose-200', textCol: 'text-rose-700', art: CUTE_ART.strawberry },
+            { id: 2, title: 'FIND THE FOOD', badge: 'GAME 02', icon: '🔍', bg: 'from-amber-50 to-yellow-100 border-amber-200', textCol: 'text-amber-700', art: CUTE_ART.french_fries },
+            { id: 3, title: 'GUESS THE DRINK', badge: 'GAME 03', icon: '🥤', bg: 'from-sky-50 to-cyan-100 border-sky-200', textCol: 'text-sky-700', art: CUTE_ART.smoothie },
+            { id: 4, title: 'MATCH THE PICTURE', badge: 'GAME 04', icon: '🧩', bg: 'from-emerald-50 to-green-100 border-emerald-200', textCol: 'text-emerald-700', art: CUTE_ART.apple },
+            { id: 5, title: 'FUNNY QUIZ', badge: 'GAME 05', icon: '❓', bg: 'from-purple-50 to-violet-100 border-purple-200', textCol: 'text-purple-700', art: CUTE_ART.ice_cream },
+            { id: 6, title: 'TRUE OR FALSE', badge: 'GAME 06', icon: '⭕', bg: 'from-orange-50 to-amber-100 border-orange-200', textCol: 'text-orange-700', art: CUTE_ART.egg }
+        ];
+
+        function renderGamesHub() {
+            const cardsHtml = GAMES_LIST.map(g => `
+                <button onclick="navigateTo('playGame', ${g.id})" 
+                    class="clay-card clay-card-interactive p-3 sm:p-4 flex flex-col items-center justify-center text-center bg-gradient-to-b ${g.bg} group">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/90 font-bold text-xs text-slate-600 shadow-sm mb-1">
+                        ${g.badge}
+                    </span>
+                    <div class="w-16 h-16 sm:w-24 sm:h-24 mb-1.5 transition-transform duration-300 group-hover:scale-110">
+                        ${g.art()}
+                    </div>
+                    <h3 class="text-sm sm:text-lg md:text-xl font-bold ${g.textCol} flex items-center gap-1 leading-tight">
+                        <span>${g.icon}</span>
+                        <span>${g.title}</span>
+                    </h3>
+                </button>
+            `).join('');
+
+            return `
+                <section class="h-full flex flex-col items-center justify-evenly py-1">
+                    <div class="text-center shrink-0">
+                        <h2 class="text-2xl sm:text-4xl font-bold text-purple-700 mb-1">
+                            🎮 6 FUNNY GAMES
+                        </h2>
+                        <button onclick="AudioEngine.speak('Pick a funny game to play!')" class="inline-flex items-center gap-2 bg-white px-4 py-1 rounded-full shadow-sm border-2 border-purple-200 text-purple-700 font-bold text-sm sm:text-base">
+                            <span>🔊</span>
+                            <span>TAP A GAME!</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5 w-full max-w-5xl flex-1 min-h-0 max-h-[72vh] py-1">
+                        ${cardsHtml}
+                    </div>
+                </section>
+            `;
+        }
+
+        /* ============================================================================
+           6. FULL IMPLEMENTATION OF ALL 6 INTERACTIVE GAMES
+        ============================================================================ */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initGame(gameId) {
+            if (gameId === 1) {
+                // GAME 01: LISTEN & CHOOSE (4 rounds across Foods & Drinks, 3 big options each)
+                const rounds = shuffleArray(ALL_ITEMS).slice(0, 4).map(target => {
+                    const distractors = shuffleArray(ALL_ITEMS.filter(i => i.id !== target.id)).slice(0, 2);
+                    return {
+                        target,
+                        options: shuffleArray([target, ...distractors])
+                    };
+                });
+                AppState.gameState = { round: 0, rounds, locked: false };
+            } else if (gameId === 2) {
+                // GAME 02: FIND THE FOOD ("Find the pizza!" among 6 yummy foods)
+                const pool = shuffleArray(FOODS_DATA).slice(0, 6);
+                const targets = shuffleArray(pool).slice(0, 4);
+                AppState.gameState = { round: 0, pool, targets, foundIds: [], locked: false };
+            } else if (gameId === 3) {
+                // GAME 03: GUESS THE DRINK (4 rounds using the 6 drinks)
+                const rounds = shuffleArray(DRINKS_DATA).slice(0, 4).map(target => {
+                    const distractors = shuffleArray(DRINKS_DATA.filter(i => i.id !== target.id)).slice(0, 2);
+                    return {
+                        target,
+                        options: shuffleArray([target, ...distractors])
+                    };
+                });
+                AppState.gameState = { round: 0, rounds, locked: false };
+            } else if (gameId === 4) {
+                // GAME 04: MATCH THE PICTURE (3 pairs = 6 big tactile cards; tap-to-match + drag-and-drop!)
+                const chosen = shuffleArray(ALL_ITEMS).slice(0, 3);
+                const cards = shuffleArray([
+                    ...chosen.map((item, idx) => ({ uid: 'a_' + idx, item })),
+                    ...chosen.map((item, idx) => ({ uid: 'b_' + idx, item }))
+                ]);
+                AppState.gameState = { cards, selectedUid: null, matchedItemIds: [] };
+            } else if (gameId === 5) {
+                // GAME 05: FUNNY QUIZ ("I want something cold and sweet!" / "Which one is yellow?" etc.)
+                const quizBank = [
+                    { prompt: 'Which one is cold and sweet? Ice cream!', targetId: 'ice_cream', options: ['ice_cream', 'hamburger', 'egg'] },
+                    { prompt: 'Which one is yellow? Banana!', targetId: 'banana', options: ['banana', 'apple', 'water'] },
+                    { prompt: 'Which one is a yummy drink? Milk!', targetId: 'milk', options: ['milk', 'pizza', 'french_fries'] },
+                    { prompt: 'Which one is red and round? Apple!', targetId: 'apple', options: ['apple', 'orange_juice', 'sandwich'] }
+                ];
+                const rounds = shuffleArray(quizBank).map(q => ({
+                    prompt: q.prompt,
+                    target: ALL_ITEMS.find(i => i.id === q.targetId),
+                    options: shuffleArray(q.options.map(id => ALL_ITEMS.find(i => i.id === id)))
+                }));
+                AppState.gameState = { round: 0, rounds, locked: false };
+            } else if (gameId === 6) {
+                // GAME 06: TRUE OR FALSE (Shows 1 picture, speaks 1 name -> Tap TRUE or FALSE)
+                const selected = shuffleArray(ALL_ITEMS).slice(0, 4);
+                const rounds = selected.map((shownItem, idx) => {
+                    const isTrue = idx % 2 === 0;
+                    const spokenItem = isTrue
+                        ? shownItem
+                        : shuffleArray(ALL_ITEMS.filter(i => i.id !== shownItem.id))[0];
+                    return { shownItem, spokenItem, isTrue };
+                });
+                AppState.gameState = { round: 0, rounds: shuffleArray(rounds), locked: false };
+            }
+        }
+
+        function onGameRendered() {
+            const id = AppState.activeGameId;
+            const gs = AppState.gameState;
+            setTimeout(() => {
+                if (id === 1) {
+                    const cur = gs.rounds[gs.round];
+                    AudioEngine.speak(cur.target.word);
+                } else if (id === 2) {
+                    const target = gs.targets[gs.round];
+                    AudioEngine.speak(`Find the ${target.word}!`);
+                } else if (id === 3) {
+                    const cur = gs.rounds[gs.round];
+                    AudioEngine.speak(cur.target.word);
+                } else if (id === 4) {
+                    // Do not play "Match the same pictures!" prompt; audio speaks the tapped item's word instead
+                } else if (id === 5) {
+                    const cur = gs.rounds[gs.round];
+                    AudioEngine.speak(cur.prompt);
+                } else if (id === 6) {
+                    const cur = gs.rounds[gs.round];
+                    AudioEngine.speak(`Is this ${cur.spokenItem.word}?`);
+                }
+            }, 250);
+        }
+
+        function replayGamePrompt() {
+            AudioEngine.playPop();
+            onGameRendered();
+        }
+
+        function renderActiveGame() {
+            const id = AppState.activeGameId;
+            const meta = GAMES_LIST.find(g => g.id === id);
+
+            let bodyHtml = '';
+            if (id === 1) bodyHtml = renderGame01();
+            else if (id === 2) bodyHtml = renderGame02();
+            else if (id === 3) bodyHtml = renderGame03();
+            else if (id === 4) bodyHtml = renderGame04();
+            else if (id === 5) bodyHtml = renderGame05();
+            else if (id === 6) bodyHtml = renderGame06();
+
+            return `
+                <section class="h-full max-w-4xl w-full mx-auto flex flex-col justify-between items-center gap-2 py-1">
+                    <!-- Game Header -->
+                    <div class="w-full shrink-0 flex items-center justify-between gap-2">
+                        <button onclick="navigateTo('games')" class="btn-3d btn-white px-3.5 py-1.5 sm:px-5 sm:py-2 text-sm sm:text-lg flex items-center gap-1.5">
+                            <span>⬅️</span>
+                            <span>GAMES</span>
+                        </button>
+                        <div class="bg-white/90 px-4 py-1.5 rounded-full border-2 border-purple-200 font-bold text-purple-700 text-sm sm:text-lg truncate">
+                            ${meta.icon} ${meta.title}
+                        </div>
+                        <button onclick="replayGamePrompt()" class="btn-3d btn-pink px-3.5 py-1.5 sm:px-5 sm:py-2 text-sm sm:text-lg flex items-center gap-1.5">
+                            <span>🔊</span>
+                            <span>LISTEN</span>
+                        </button>
+                    </div>
+
+                    <div class="flex-1 min-h-0 w-full flex flex-col">
+                        ${bodyHtml}
+                    </div>
+                </section>
+            `;
+        }
+
+        /* ---------------- GAME 01: LISTEN & CHOOSE ---------------- */
+        function renderGame01() {
+            const gs = AppState.gameState;
+            const cur = gs.rounds[gs.round];
+            return `
+                <div class="clay-card flex-1 min-h-0 w-full p-4 sm:p-6 flex flex-col items-center justify-evenly text-center">
+                    <div class="shrink-0">
+                        <div class="text-sm sm:text-base font-bold text-slate-500 mb-1">ROUND ${gs.round + 1} OF ${gs.rounds.length}</div>
+                        <button onclick="replayGamePrompt()" class="btn-3d btn-blue px-6 py-2.5 sm:px-8 sm:py-3 text-xl sm:text-2xl flex items-center gap-2">
+                            <span>🔊</span>
+                            <span>TAP TO LISTEN</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 w-full">
+                        ${cur.options.map(opt => `
+                            <button id="g1_${opt.id}" onclick="handleGame1Choice('${opt.id}')" 
+                                class="clay-card clay-card-interactive p-3 sm:p-5 flex flex-col items-center justify-center bg-sky-50/60 border-sky-200">
+                                <div class="w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44">
+                                    ${opt.art()}
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleGame1Choice(chosenId) {
+            const gs = AppState.gameState;
+            if (gs.locked) return;
+            const cur = gs.rounds[gs.round];
+            const el = document.getElementById('g1_' + chosenId);
+
+            if (chosenId === cur.target.id) {
+                gs.locked = true;
+                AudioEngine.playSuccess();
+                if (el) el.classList.add('ring-8', 'ring-emerald-400', 'animate-jelly');
+                showToast(`Yay! ${cur.target.word}!`, 'bg-emerald-500', '🎉');
+                AudioEngine.speak(`Great job! ${cur.target.word}!`, () => {
+                    if (gs.round < gs.rounds.length - 1) {
+                        gs.round++;
+                        gs.locked = false;
+                        render();
+                    } else {
+                        navigateTo('celebration');
+                    }
+                });
+            } else {
+                AudioEngine.playGentleRetry();
+                if (el) {
+                    el.classList.remove('animate-wiggle');
+                    void el.offsetWidth;
+                    el.classList.add('animate-wiggle');
+                }
+                showToast('Try again!', 'bg-amber-500', '💛');
+                AudioEngine.speak(`Try again! Listen: ${cur.target.word}`);
+            }
+        }
+
+        /* ---------------- GAME 02: FIND THE FOOD ---------------- */
+        function renderGame02() {
+            const gs = AppState.gameState;
+            const target = gs.targets[gs.round];
+            return `
+                <div class="clay-card flex-1 min-h-0 w-full p-3 sm:p-5 flex flex-col items-center justify-between text-center">
+                    <div class="shrink-0">
+                        <div class="text-xs sm:text-sm font-bold text-slate-500 mb-1">FIND ${gs.round + 1} OF ${gs.targets.length}</div>
+                        <button onclick="replayGamePrompt()" class="btn-3d btn-yellow px-5 py-2 sm:px-7 sm:py-2.5 text-lg sm:text-2xl flex items-center gap-2">
+                            <span>🔍</span>
+                            <span>Find the ${target.word}!</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full flex-1 min-h-0 py-1">
+                        ${gs.pool.map(food => {
+                            const isFound = gs.foundIds.includes(food.id);
+                            return `
+                                <button id="g2_${food.id}" onclick="handleGame2Choice('${food.id}')" 
+                                    class="clay-card clay-card-interactive p-2 sm:p-3 flex flex-col items-center justify-center relative ${isFound ? 'opacity-45 bg-emerald-50 border-emerald-300' : 'bg-amber-50/60 border-amber-200'}">
+                                    <div class="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32">
+                                        ${food.art()}
+                                    </div>
+                                    ${isFound ? '<span class="absolute top-2 right-2 text-2xl">✅</span>' : ''}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleGame2Choice(foodId) {
+            const gs = AppState.gameState;
+            if (gs.locked) return;
+            const target = gs.targets[gs.round];
+            const el = document.getElementById('g2_' + foodId);
+
+            if (foodId === target.id) {
+                gs.locked = true;
+                gs.foundIds.push(foodId);
+                AudioEngine.playSuccess();
+                if (el) el.classList.add('ring-8', 'ring-emerald-400', 'animate-jelly');
+                showToast(`You found the ${target.word}!`, 'bg-emerald-500', '🌟');
+                AudioEngine.speak(`Awesome! ${target.word}!`, () => {
+                    if (gs.round < gs.targets.length - 1) {
+                        gs.round++;
+                        gs.locked = false;
+                        render();
+                    } else {
+                        navigateTo('celebration');
+                    }
+                });
+            } else {
+                const tappedFood = FOODS_DATA.find(f => f.id === foodId);
+                AudioEngine.playGentleRetry();
+                if (el) {
+                    el.classList.remove('animate-wiggle');
+                    void el.offsetWidth;
+                    el.classList.add('animate-wiggle');
+                }
+                showToast(`That is ${tappedFood.word}!`, 'bg-sky-500', '😊');
+                AudioEngine.speak(`That is ${tappedFood.word}. Find the ${target.word}!`);
+            }
+        }
+
+        /* ---------------- GAME 03: GUESS THE DRINK ---------------- */
+        function renderGame03() {
+            const gs = AppState.gameState;
+            const cur = gs.rounds[gs.round];
+            return `
+                <div class="clay-card flex-1 min-h-0 w-full p-4 sm:p-6 flex flex-col items-center justify-evenly text-center bg-gradient-to-b from-sky-50 to-white">
+                    <div class="shrink-0">
+                        <div class="text-sm sm:text-base font-bold text-sky-600 mb-1">DRINK ${gs.round + 1} OF ${gs.rounds.length}</div>
+                        <button onclick="replayGamePrompt()" class="btn-3d btn-blue px-6 py-2.5 sm:px-8 sm:py-3 text-xl sm:text-2xl flex items-center gap-2">
+                            <span>🥤</span>
+                            <span>GUESS THE DRINK!</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 w-full">
+                        ${cur.options.map(opt => `
+                            <button id="g3_${opt.id}" onclick="handleGame3Choice('${opt.id}')" 
+                                class="clay-card clay-card-interactive p-3 sm:p-5 flex flex-col items-center justify-center bg-white border-sky-200">
+                                <div class="w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44">
+                                    ${opt.art()}
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleGame3Choice(chosenId) {
+            const gs = AppState.gameState;
+            if (gs.locked) return;
+            const cur = gs.rounds[gs.round];
+            const el = document.getElementById('g3_' + chosenId);
+
+            if (chosenId === cur.target.id) {
+                gs.locked = true;
+                AudioEngine.playSuccess();
+                if (el) el.classList.add('ring-8', 'ring-sky-400', 'animate-jelly');
+                showToast(`Yummy ${cur.target.word}!`, 'bg-sky-500', '🥤');
+                AudioEngine.speak(`Yes! ${cur.target.word}!`, () => {
+                    if (gs.round < gs.rounds.length - 1) {
+                        gs.round++;
+                        gs.locked = false;
+                        render();
+                    } else {
+                        navigateTo('celebration');
+                    }
+                });
+            } else {
+                AudioEngine.playGentleRetry();
+                if (el) {
+                    el.classList.remove('animate-wiggle');
+                    void el.offsetWidth;
+                    el.classList.add('animate-wiggle');
+                }
+                showToast('Try again!', 'bg-amber-500', '💛');
+                AudioEngine.speak(`Try again! ${cur.target.word}`);
+            }
+        }
+
+        /* ---------------- GAME 04: MATCH THE PICTURE (TAP OR DRAG & DROP) ---------------- */
+        function renderGame04() {
+            const gs = AppState.gameState;
+            return `
+                <div class="clay-card flex-1 min-h-0 w-full p-3 sm:p-5 flex flex-col items-center justify-between text-center">
+                    <div class="text-base sm:text-xl font-bold text-emerald-700 shrink-0 flex items-center gap-2">
+                        <span>🧩</span>
+                        <span>TAP OR DRAG TWO SAME PICTURES!</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full flex-1 min-h-0 py-1">
+                        ${gs.cards.map(card => {
+                            const isMatched = gs.matchedItemIds.includes(card.item.id);
+                            const isSelected = gs.selectedUid === card.uid;
+                            return `
+                                <div id="g4_${card.uid}"
+                                    draggable="${!isMatched}"
+                                    ondragstart="handleGame4DragStart(event, '${card.uid}')"
+                                    ondragover="event.preventDefault()"
+                                    ondrop="handleGame4Drop(event, '${card.uid}')"
+                                    onclick="handleGame4Tap('${card.uid}')"
+                                    class="clay-card clay-card-interactive p-2 sm:p-3 flex flex-col items-center justify-center cursor-pointer transition-all
+                                    ${isMatched ? 'bg-emerald-100 border-emerald-400 scale-95 opacity-75' : isSelected ? 'ring-4 sm:ring-8 ring-amber-400 bg-amber-50 scale-105' : 'bg-white border-slate-200'}">
+                                    <div class="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 pointer-events-none">
+                                        ${card.item.art()}
+                                    </div>
+                                    ${isMatched ? `<span class="font-bold text-emerald-700 text-xs sm:text-base">✅ ${card.item.word}</span>` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleGame4DragStart(e, uid) {
+            e.dataTransfer.setData('text/plain', uid);
+            AppState.gameState.selectedUid = uid;
+            const card = AppState.gameState.cards.find(c => c.uid === uid);
+            if (card) {
+                AudioEngine.playPop();
+                AudioEngine.speak(card.item.word);
+            }
+        }
+
+        function handleGame4Drop(e, targetUid) {
+            e.preventDefault();
+            const sourceUid = e.dataTransfer.getData('text/plain');
+            if (sourceUid && sourceUid !== targetUid) {
+                const targetCard = AppState.gameState.cards.find(c => c.uid === targetUid);
+                if (targetCard) {
+                    AudioEngine.speak(targetCard.item.word);
+                }
+                evaluateGame4Pair(sourceUid, targetUid);
+            }
+        }
+
+        function handleGame4Tap(uid) {
+            const gs = AppState.gameState;
+            const card = gs.cards.find(c => c.uid === uid);
+            if (!card) return;
+
+            AudioEngine.playPop();
+            AudioEngine.speak(card.item.word);
+
+            if (gs.matchedItemIds.includes(card.item.id)) return;
+
+            if (!gs.selectedUid) {
+                gs.selectedUid = uid;
+                render();
+                return;
+            }
+
+            if (gs.selectedUid === uid) {
+                gs.selectedUid = null;
+                render();
+                return;
+            }
+
+            evaluateGame4Pair(gs.selectedUid, uid);
+        }
+
+        function evaluateGame4Pair(uid1, uid2) {
+            const gs = AppState.gameState;
+            const c1 = gs.cards.find(c => c.uid === uid1);
+            const c2 = gs.cards.find(c => c.uid === uid2);
+            if (!c1 || !c2) return;
+
+            if (c1.item.id === c2.item.id) {
+                gs.matchedItemIds.push(c1.item.id);
+                gs.selectedUid = null;
+                AudioEngine.playSuccess();
+                showToast(`Matched ${c1.item.word}!`, 'bg-emerald-500', '🎉');
+                render();
+
+                if (gs.matchedItemIds.length === 3) {
+                    setTimeout(() => navigateTo('celebration'), 900);
+                }
+            } else {
+                gs.selectedUid = null;
+                AudioEngine.playGentleRetry();
+                showToast('Try again!', 'bg-amber-500', '💛');
+                render();
+            }
+        }
+
+        /* ---------------- GAME 05: FUNNY QUIZ ---------------- */
+        function renderGame05() {
+            const gs = AppState.gameState;
+            const cur = gs.rounds[gs.round];
+            return `
+                <div class="clay-card flex-1 min-h-0 w-full p-4 sm:p-6 flex flex-col items-center justify-evenly text-center bg-gradient-to-b from-purple-50 to-white">
+                    <div class="shrink-0">
+                        <div class="text-sm sm:text-base font-bold text-purple-600 mb-1">QUIZ ${gs.round + 1} OF ${gs.rounds.length}</div>
+                        <button onclick="replayGamePrompt()" class="btn-3d btn-purple px-5 py-2.5 sm:px-7 sm:py-3 text-base sm:text-xl flex items-center gap-2">
+                            <span>🔊</span>
+                            <span>${cur.prompt}</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 w-full">
+                        ${cur.options.map(opt => `
+                            <button id="g5_${opt.id}" onclick="handleGame5Choice('${opt.id}')" 
+                                class="clay-card clay-card-interactive p-3 sm:p-5 flex flex-col items-center justify-center bg-white border-purple-200">
+                                <div class="w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44">
+                                    ${opt.art()}
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleGame5Choice(chosenId) {
+            const gs = AppState.gameState;
+            if (gs.locked) return;
+            const cur = gs.rounds[gs.round];
+            const el = document.getElementById('g5_' + chosenId);
+
+            if (chosenId === cur.target.id) {
+                gs.locked = true;
+                AudioEngine.playSuccess();
+                if (el) el.classList.add('ring-8', 'ring-purple-400', 'animate-jelly');
+                showToast(`Super! ${cur.target.word}!`, 'bg-purple-500', '⭐');
+                AudioEngine.speak(`Super! ${cur.target.word}!`, () => {
+                    if (gs.round < gs.rounds.length - 1) {
+                        gs.round++;
+                        gs.locked = false;
+                        render();
+                    } else {
+                        navigateTo('celebration');
+                    }
+                });
+            } else {
+                AudioEngine.playGentleRetry();
+                if (el) {
+                    el.classList.remove('animate-wiggle');
+                    void el.offsetWidth;
+                    el.classList.add('animate-wiggle');
+                }
+                showToast('Try again!', 'bg-amber-500', '💛');
+                AudioEngine.speak(`Try again! ${cur.prompt}`);
+            }
+        }
+
+        /* ---------------- GAME 06: TRUE OR FALSE ---------------- */
+        function renderGame06() {
+            const gs = AppState.gameState;
+            const cur = gs.rounds[gs.round];
+            return `
+                <div class="clay-card flex-1 min-h-0 w-full p-4 sm:p-6 flex flex-col items-center justify-between text-center">
+                    <div class="shrink-0">
+                        <div class="text-sm sm:text-base font-bold text-slate-500 mb-1">ROUND ${gs.round + 1} OF ${gs.rounds.length}</div>
+                        <button onclick="replayGamePrompt()" class="btn-3d btn-yellow px-6 py-2 sm:px-7 sm:py-2.5 text-xl sm:text-2xl flex items-center gap-2">
+                            <span>🔊</span>
+                            <span>"${cur.spokenItem.word}?"</span>
+                        </button>
+                    </div>
+
+                    <!-- Large Picture Card -->
+                    <div id="g6_card" class="flex-1 min-h-0 max-h-[34vh] aspect-square my-1 animate-float flex items-center justify-center">
+                        ${cur.shownItem.art()}
+                    </div>
+
+                    <!-- BIG TRUE / FALSE BUTTONS -->
+                    <div class="grid grid-cols-2 gap-4 w-full max-w-lg shrink-0">
+                        <button onclick="handleGame6Choice(true)" class="btn-3d btn-green py-3 sm:py-4 text-xl sm:text-2xl flex items-center justify-center gap-2">
+                            <span>⭕</span>
+                            <span>TRUE</span>
+                        </button>
+                        <button onclick="handleGame6Choice(false)" class="btn-3d btn-pink py-3 sm:py-4 text-xl sm:text-2xl flex items-center justify-center gap-2">
+                            <span>❌</span>
+                            <span>FALSE</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleGame6Choice(userSaidTrue) {
+            const gs = AppState.gameState;
+            if (gs.locked) return;
+            const cur = gs.rounds[gs.round];
+            const cardEl = document.getElementById('g6_card');
+
+            if (userSaidTrue === cur.isTrue) {
+                gs.locked = true;
+                AudioEngine.playSuccess();
+                if (cardEl) cardEl.classList.add('animate-jelly');
+                const msg = cur.isTrue
+                    ? `Yes! It is ${cur.shownItem.word}!`
+                    : `Right! It is ${cur.shownItem.word}!`;
+                showToast(msg, 'bg-emerald-500', '🎉');
+                AudioEngine.speak(msg, () => {
+                    if (gs.round < gs.rounds.length - 1) {
+                        gs.round++;
+                        gs.locked = false;
+                        render();
+                    } else {
+                        navigateTo('celebration');
+                    }
+                });
+            } else {
+                AudioEngine.playGentleRetry();
+                if (cardEl) {
+                    cardEl.classList.remove('animate-wiggle');
+                    void cardEl.offsetWidth;
+                    cardEl.classList.add('animate-wiggle');
+                }
+                showToast('Look & listen again!', 'bg-amber-500', '👀');
+                AudioEngine.speak(`Look closely! Is this ${cur.spokenItem.word}?`);
+            }
+        }
+
+        /* ----------------------------------------------------------------------------
+           VIEW 5: END SCREEN – CELEBRATION (Fits cleanly in 1 screen)
+        ---------------------------------------------------------------------------- */
+        function renderCelebrationScreen() {
+            return `
+                <section class="h-full max-w-3xl w-full mx-auto flex flex-col items-center justify-center text-center py-1">
+                    <div class="clay-card w-full h-full max-h-[84vh] p-5 sm:p-8 bg-gradient-to-b from-yellow-50 via-pink-50 to-sky-50 border-amber-200 flex flex-col items-center justify-evenly">
+                        
+                        <div class="shrink-0">
+                            <div class="text-5xl sm:text-6xl mb-1 animate-bounce">🏆</div>
+                            <h2 class="text-3xl sm:text-5xl font-bold text-rose-500 mb-1 tracking-wide">
+                                GREAT JOB!
+                            </h2>
+                            <p class="text-xl sm:text-2xl font-bold text-sky-600">
+                                YOU ARE A SUPERSTAR! 🎉
+                            </p>
+                        </div>
+
+                        <!-- Mascot Celebration Graphic -->
+                        <div class="w-full max-w-[240px] sm:max-w-[320px] shrink-0">
+                            ${CUTE_ART.mascotsHero()}
+                        </div>
+
+                        <!-- TWO MAIN BUTTONS: PLAY AGAIN & HOME -->
+                        <div class="grid grid-cols-2 gap-3 sm:gap-5 w-full max-w-xl shrink-0">
+                            <button onclick="handlePlayAgain()" class="btn-3d btn-green py-3.5 px-4 sm:py-4 sm:px-6 text-lg sm:text-2xl flex items-center justify-center gap-2">
+                                <span>🔄</span>
+                                <span>PLAY AGAIN</span>
+                            </button>
+                            <button onclick="navigateTo('home')" class="btn-3d btn-yellow py-3.5 px-4 sm:py-4 sm:px-6 text-lg sm:text-2xl flex items-center justify-center gap-2">
+                                <span>🏠</span>
+                                <span>HOME</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </section>
+            `;
+        }
+
+        function handlePlayAgain() {
+            const last = AppState.lastActivityType;
+            if (last === 'foods') {
+                navigateTo('foods');
+            } else if (last === 'drinks') {
+                navigateTo('drinks');
+            } else if (last.startsWith('game_')) {
+                const gameId = parseInt(last.split('_')[1], 10) || 1;
+                navigateTo('playGame', gameId);
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        function triggerCelebrationEffects() {
+            AudioEngine.playCelebration();
+            AudioEngine.speak('Hurray! Great job! You are a superstar!');
+
+            if (typeof confetti === 'function') {
+                // Burst 1
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#FF4D6D', '#FFD166', '#4EA8DE', '#52B788', '#9D4EDD']
+                });
+                // Fireworks bursts
+                setTimeout(() => {
+                    confetti({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0.1, y: 0.6 } });
+                    confetti({ particleCount: 60, angle: 120, spread: 60, origin: { x: 0.9, y: 0.6 } });
+                }, 450);
+            }
+        }
+
+        /* ============================================================================
+           7. INITIALIZATION ON WINDOW LOAD
+        ============================================================================ */
+        window.onload = function () {
+            AudioEngine.loadVoices();
+            render();
+        };
+    </script>
+</body>
+</html>
